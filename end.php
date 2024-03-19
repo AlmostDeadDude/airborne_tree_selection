@@ -3,18 +3,18 @@ $number_of_imgs = 20;
 $number_of_jobs = 5;
 $shortest_time = 99999999;
 for ($in = 1; $in <= $number_of_imgs; $in++) {
-  for ($it = 1; $it <= $number_of_jobs; $it++) {
-    $file_to_check1 = "server/main/" . $in . "-" . $it . ".txt";                    // Set for path/folder to check !
-    $existing = file_exists($file_to_check1);
-    if ($existing) {
-      $last_mod = filemtime($file_to_check1);
-      $cur_time = time();
-      $time_since_last_mod = ($cur_time - $last_mod) / 60;
-      if ($time_since_last_mod < $shortest_time) {              // to be set=number of images per job and waiting time
-        $shortest_time = $time_since_last_mod;
-      }
+    for ($it = 1; $it <= $number_of_jobs; $it++) {
+        $file_to_check1 = "results/" . $in . "-" . $it . ".txt"; // Set for path/folder to check !
+        $existing = file_exists($file_to_check1);
+        if ($existing) {
+            $last_mod = filemtime($file_to_check1);
+            $cur_time = time();
+            $time_since_last_mod = ($cur_time - $last_mod) / 60;
+            if ($time_since_last_mod < $shortest_time) { // to be set=number of images per job and waiting time
+                $shortest_time = $time_since_last_mod;
+            }
+        }
     }
-  }
 }
 ?>
 

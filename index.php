@@ -225,8 +225,8 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                             <h3 class="w3-text-teal">Controls</h3>
                         </div>
                         <div class="content_similar">
-                            <!-- 
-                        <table style="text-align:center" 
+                            <!--
+                        <table style="text-align:center"
                             data-title="Controls"
                             data-intro="Remember the controls: <ul><li>place</li><li>move</li> <li>resize</li><li> delete</li></ul>"
                             data-step=3
@@ -362,7 +362,7 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                             <small>(click to toggle)</small>
                         </button>
                         <div class="c_content">
-                            <!-- 
+                            <!--
                         <table style="text-align:center">
                             <tr>
                                 <td>
@@ -689,45 +689,45 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
     }
 
     <?php
-    $number_of_imgs = 20;
-    $number_of_jobs = 5;
-    ?>
+$number_of_imgs = 20;
+$number_of_jobs = 5;
+?>
     // SETTINGS
     no_tiles = <?php echo $number_of_imgs ?>;
 
     function user_init() {
         <?php
-        $next_img = 0;
-        $bp = 0;
-        $next_batch = 0;
-        $next_it = 0;
-        for ($in = 1; $in <= $number_of_imgs; $in++) {
+$next_img = 0;
+$bp = 0;
+$next_batch = 0;
+$next_it = 0;
+for ($in = 1; $in <= $number_of_imgs; $in++) {
 
-            for ($it = 1; $it <= $number_of_jobs; $it++) {
-                $file_to_check1 = "server/main/" . $in . "-" . $it . ".txt";                    // Set for path/folder to check !
-                $existing = file_exists($file_to_check1);
-                if ($existing) {
-                    $no_of_lines = count(file($file_to_check1));
-                    $last_mod = filemtime($file_to_check1);
-                    $cur_time = time();
-                    $time_since_last_mod = ($cur_time - $last_mod) / 60;
-                    if ($no_of_lines < 2 and $time_since_last_mod > 20) {              // to be set=number of images per job and waiting time
-                        $next_batch = $in;
-                        $next_it = $it;
-                        unlink($file_to_check1);                                            //delete existing file
-                        break 2;
-                    }
-                } else {
-                    $next_batch = $in;
-                    $next_it = $it;
-                    break 2;
-                }
+    for ($it = 1; $it <= $number_of_jobs; $it++) {
+        $file_to_check1 = "results/" . $in . "-" . $it . ".txt"; // Set for path/folder to check !
+        $existing = file_exists($file_to_check1);
+        if ($existing) {
+            $no_of_lines = count(file($file_to_check1));
+            $last_mod = filemtime($file_to_check1);
+            $cur_time = time();
+            $time_since_last_mod = ($cur_time - $last_mod) / 60;
+            if ($no_of_lines < 2 and $time_since_last_mod > 20) { // to be set=number of images per job and waiting time
+                $next_batch = $in;
+                $next_it = $it;
+                unlink($file_to_check1); //delete existing file
+                break 2;
             }
+        } else {
+            $next_batch = $in;
+            $next_it = $it;
+            break 2;
         }
+    }
+}
 
-        file_put_contents('server/main/' . $next_batch . "-" . $next_it . '.txt', "");
+file_put_contents('results/' . $next_batch . "-" . $next_it . '.txt', "");
 
-        ?>
+?>
 
 
 
