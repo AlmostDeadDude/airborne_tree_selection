@@ -101,7 +101,7 @@
             </div>
             <div class="w3-container w3-theme-l1">
                 <small>
-                    &copy <span id="year">2023</span> Ivan Shiller <a href="https://github.com/AlmostDeadDude/CountIt2-Interface" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    &copy <span id="year">2023</span> Ivan Shiller <a href="https://github.com/AlmostDeadDude/airborne_tree_selection" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
                 </small>
             </div>
         </footer>
