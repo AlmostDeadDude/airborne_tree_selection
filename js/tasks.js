@@ -19,6 +19,8 @@ circle_no = 1;
 circle_interact = -1;
 no_highlighte_circle = -1;
 
+const totalJobsLabel = (typeof window !== 'undefined' && window.totalJobs) ? window.totalJobs : 5;
+
 
 // set button sizes [px], square shape
 btn_size = 50;
@@ -632,7 +634,7 @@ function check_results() {
         send_data_main(current_iteration);
 
         // change progress
-        document.getElementById('job_progress').innerHTML = "Job " + String(current_iteration + 1) + " / 5";
+        document.getElementById('job_progress').innerHTML = "Job " + String(current_iteration + 1) + " / " + totalJobsLabel;
 
         // load new strip
         php_initializator(false);

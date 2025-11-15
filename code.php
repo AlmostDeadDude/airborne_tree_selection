@@ -1,7 +1,7 @@
 <?php
-$Campaign_id = $_GET["campaign"];
-$Worker_id = $_GET["worker"];
-$Rand_key = $_GET["rand_key"];
+$Campaign_id = $_GET["campaign"] ?? "demo_campaign";
+$Worker_id = $_GET["worker"] ?? "demo_worker";
+$Rand_key = $_GET["rand_key"] ?? "demo_key";
 $My_secret_key = "2a0f6d1b74e582f9ee21c8e899bb014163431b1491255737db06bb587703cfcf";
 $String_final = $Campaign_id . $Worker_id . $Rand_key . $My_secret_key;
 $vcode_for_proof = "mw-" . hash("sha256", $String_final);
@@ -50,18 +50,20 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
             background-color: white;
             color: black;
             font-size: 20px;
-            user-select: all;
-            word-break: break-all;
+            max-width: 720px;
         }
     </style>
 
 </head>
 
 <body>
-    <span>✔️</span>
-    <h1>Thank you for participating!</h1>
-    <h2>Your VCode (copy & paste to microWorkers):</h2>
-    <p><?php echo " $vcode_for_proof" ?></p>
+    <span>ℹ️</span>
+    <h1>Demo build – proof codes disabled</h1>
+    <h2>The live campaign showed a unique crowdsourcing platform proof code on this screen.</h2>
+    <p>
+        For this public demo the backend that tracked worker IDs and generated proof codes remains offline, so no
+        personal identifiers or results ever leave your browser session.
+    </p>
 </body>
 
 </html>

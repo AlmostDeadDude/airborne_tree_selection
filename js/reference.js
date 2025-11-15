@@ -99,7 +99,12 @@ function check_reference() {
     ctx_u.fillStyle = "white";
     ctx_u.textAlign = "center";
     ctx_u.fillText("☺", canvas_u.width / 2, canvas_u.height / 2);
-
+    if (typeof lockPrepWorkspace === 'function') {
+        lockPrepWorkspace();
+    }
+    if (typeof closePrepWorkspace === 'function') {
+        closePrepWorkspace();
+    }
 
 
 }

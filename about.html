@@ -1,133 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="X-UA-Compatible"
+            content="IE=edge"
+        />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+        <link
+            rel="stylesheet"
+            href="./css/w3.css"
+        />
+        <link
+            rel="stylesheet"
+            href="./css/w3-theme-black.css"
+        />
+        <link
+            rel="stylesheet"
+            href="./css/custom.css"
+        />
+        <link
+            rel="preconnect"
+            href="https://fonts.googleapis.com"
+        />
+        <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossorigin
+        />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css?family=Roboto"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        />
+        <script
+            src="https://kit.fontawesome.com/d6065b6a9b.js"
+            crossorigin="anonymous"
+        ></script>
+        <title>Tree labeling</title>
+        <link
+            rel="icon"
+            type="image/x-icon"
+            href="./res/favicon.ico"
+        />
+    </head>
 
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./css/w3.css">
-    <link rel="stylesheet" href="./css/w3-theme-black.css">
-    <link rel="stylesheet" href="./css/custom.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <title>Tree labeling</title>
-    <link rel="icon" type="image/x-icon" href="./res/favicon.ico">
-</head>
+    <body>
+        <!-- NAVIGATION -->
+        <div class="w3-top">
+            <div class="w3-bar w3-theme w3-top w3-left-align w3-large">
+                <a
+                    class="w3-bar-item w3-button w3-right w3-hide-large w3-hover-white w3-large w3-theme-l1"
+                    href="javascript:void(0)"
+                    onclick="w3_open()"
+                >
+                    <i class="fa fa-bars"></i>
+                </a>
+                <a
+                    class="w3-bar-item w3-hide-small"
+                    style="cursor: not-allowed"
+                    >Introduction</a
+                >
+                <a
+                    id="top_2"
+                    class="w3-bar-item w3-hide-small"
+                    style="cursor: not-allowed"
+                    >Labeling</a
+                >
+                <a
+                    href="./contact.php"
+                    class="w3-bar-item w3-button w3-hover-white"
+                    >Contact</a
+                >
+                <a
+                    href="#"
+                    class="w3-bar-item w3-button w3-theme-l3"
+                    >About</a
+                >
+            </div>
+        </div>
 
-<body>
-    <!-- NAVIGATION -->
-    <div class="w3-top">
-        <div class="w3-bar w3-theme w3-top w3-left-align w3-large">
-            <a class="w3-bar-item w3-button w3-right w3-hide-large w3-hover-white w3-large w3-theme-l1"
-                href="javascript:void(0)" onclick="w3_open()">
-                <i class="fa fa-bars"></i>
+        <!-- SIDEBAR -->
+        <nav
+            class="w3-sidebar w3-bar-block w3-collapse w3-large w3-theme-l5 w3-animate-left"
+            id="sidebar"
+        >
+            <a
+                href="javascript:void(0)"
+                onclick="w3_close()"
+                class="w3-right w3-xlarge w3-padding-large w3-hover-black w3-hide-large"
+                title="Close Menu"
+            >
+                <i class="fa fa-remove"></i>
             </a>
-            <a class="w3-bar-item w3-hide-small" style="cursor:not-allowed">Introduction</a>
-            <a id="top_2" class="w3-bar-item w3-hide-small" style="cursor:not-allowed">Labeling</a>
-            <a href="./contact.php" class="w3-bar-item w3-button w3-hover-white">Contact</a>
-            <a href="#" class="w3-bar-item w3-button w3-theme-l3">About</a>
+            <a
+                class="w3-bar-item w3-button w3-hover-black"
+                href="#"
+                >About</a
+            >
+        </nav>
+
+        <!-- OVERLAY EFFECT -->
+        <div
+            class="w3-overlay w3-hide-large"
+            onclick="w3_close()"
+            style="cursor: pointer"
+            title="close side menu"
+            id="myOverlay"
+        ></div>
+
+        <!-- MAIN - SHIFTED TO THE RIGHT BY 250 PX IF SIDEBAR IS VISIBLE -->
+        <div
+            class="w3-main full-height-flex"
+            style="margin-left: 250px"
+        >
+            <div class="w3-row w3-padding-64">
+                <div class="w3-container">
+                    <a id="info"></a>
+                    <h1 class="w3-text-teal">About</h1>
+                    <div
+                        class="w3-panel w3-pale-yellow w3-leftbar w3-border-amber"
+                    >
+                        <p>
+                            You're viewing an archived interface that once
+                            powered a live crowdsourcing campaign. The backend
+                            that distributed jobs and stored polygons is
+                            disabled here so you can explore the workflow safely
+                            for demo purposes.
+                        </p>
+                    </div>
+                    <p>
+                        This survey is part of the crowdsourcing research
+                        conducted by the Instute for Photogrammetry, University
+                        of Stuttgart.
+                    </p>
+                    <p>
+                        The imagery is provided by "The National Ecological
+                        Observatory Network" (NEON), which is sponsored by the
+                        National Science Foundation and operated under
+                        cooperative agreement by Battelle.
+                    </p>
+                    <hr />
+                    <p style="text-align: center">
+                        <a
+                            href="https://www.ifp.uni-stuttgart.de/en/"
+                            style="color: blue"
+                        >
+                            Institute for Photogrammetry
+                        </a>
+                        <br />
+                        <br />
+                        <span>
+                            Geschwister-Scholl-Str. 24D
+                            <br />
+                            70174 Stuttgart
+                            <br />
+                            Germany
+                        </span>
+                        <br />
+                        <br />
+                        <a
+                            href="./contact.php"
+                            style="color: blue"
+                            >Contact</a
+                        >
+                    </p>
+                </div>
+            </div>
+            <footer id="footer">
+                <div class="w3-container w3-theme-l2 w3-padding-16">
+                    <p>
+                        &copy University of Stuttgart |
+                        <a
+                            href="http://www.uni-stuttgart.de/home/impressum/index.html"
+                            style="color: white; text-decoration: none"
+                            onclick="leaving_alert()"
+                            >Legal Notice
+                        </a>
+                        |
+                        <a
+                            href="http://www.ifp.uni-stuttgart.de/datenschutz.en.html"
+                            style="color: white; text-decoration: none"
+                            onclick="leaving_alert()"
+                            >Privacy Notice
+                        </a>
+                    </p>
+                </div>
+                <div class="w3-container w3-theme-l1">
+                    <small>
+                        &copy <span id="year">2023</span> Ivan Shiller
+                        <a
+                            href="https://github.com/AlmostDeadDude/CountIt2-Interface"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            ><i class="fa-brands fa-github"></i
+                        ></a>
+                    </small>
+                </div>
+            </footer>
+            <!-- END MAIN -->
         </div>
-    </div>
 
-    <!-- SIDEBAR -->
-    <nav class="w3-sidebar w3-bar-block w3-collapse w3-large w3-theme-l5 w3-animate-left" id="sidebar">
-        <a href="javascript:void(0)" onclick="w3_close()"
-            class="w3-right w3-xlarge w3-padding-large w3-hover-black w3-hide-large" title="Close Menu">
-            <i class="fa fa-remove"></i>
-        </a>
-        <a class="w3-bar-item w3-button w3-hover-black" href="#">About</a>
-    </nav>
+        <script>
+            var sidebar = document.getElementById("sidebar")
+            var overlayBg = document.getElementById("myOverlay")
 
-    <!-- OVERLAY EFFECT -->
-    <div class="w3-overlay w3-hide-large" onclick="w3_close()" style="cursor:pointer" title="close side menu"
-        id="myOverlay"></div>
-
-    <!-- MAIN - SHIFTED TO THE RIGHT BY 250 PX IF SIDEBAR IS VISIBLE -->
-    <div class="w3-main full-height-flex" style="margin-left:250px">
-        <div class="w3-row w3-padding-64">
-            <div class="w3-container">
-                <a id="info"></a>
-                <h1 class="w3-text-teal">About</h1>
-                <p>
-                    This survey is part of the crowdsourcing research conducted by the Instute for Photogrammetry,
-                    University of Stuttgart.
-                </p>
-                <p>
-                    The imagery is provided by "The National Ecological Observatory Network" (NEON), which is sponsored by
-                    the National Science Foundation and operated under cooperative agreement by Battelle.
-                </p>
-                <hr>
-                <p style="text-align: center;">
-                    <a href="https://www.ifp.uni-stuttgart.de/en/" style="color:blue">
-                        Institute for Photogrammetry
-                    </a>
-                    <br>
-                    <br>
-                    <span>
-                        Geschwister-Scholl-Str. 24D
-                        <br>
-                        70174 Stuttgart
-                        <br>
-                        Germany
-                    </span>
-                    <br>
-                    <br>
-                    <a href="./contact.php" style="color: blue;">Contact</a>
-                </p>
-            </div>
-        </div>
-        <footer id="footer">
-            <div class="w3-container w3-theme-l2 w3-padding-16">
-                <p> 
-                    &copy University of Stuttgart | 
-                    <a href="http://www.uni-stuttgart.de/home/impressum/index.html"
-                        style="color:white; text-decoration:none" onclick='leaving_alert()'>Legal Notice
-                    </a>
-                    | 
-                    <a href="http://www.ifp.uni-stuttgart.de/datenschutz.en.html"
-                        style="color:white; text-decoration:none" onclick='leaving_alert()'>Privacy Notice
-                    </a> 
-                </p>
-            </div>
-            <div class="w3-container w3-theme-l1">
-                <p>&copy <span id="year">2023</span></p>
-            </div>
-        </footer>
-        <!-- END MAIN -->
-    </div>
-
-    <script>
-        var sidebar = document.getElementById("sidebar");
-        var overlayBg = document.getElementById("myOverlay");
-        var year = document.getElementById("year");
-
-        // Set the current year
-        year.innerHTML = new Date().getFullYear();
-
-        // Toggle between showing and hiding the sidebar, and add overlay effect
-        function w3_open() {
-            if (sidebar.style.display === 'block') {
-                sidebar.style.display = 'none';
-                overlayBg.style.display = "none";
-            } else {
-                sidebar.style.display = 'block';
-                overlayBg.style.display = "block";
+            // Toggle between showing and hiding the sidebar, and add overlay effect
+            function w3_open() {
+                if (sidebar.style.display === "block") {
+                    sidebar.style.display = "none"
+                    overlayBg.style.display = "none"
+                } else {
+                    sidebar.style.display = "block"
+                    overlayBg.style.display = "block"
+                }
             }
-        }
 
-        // Close the sidebar with the close button
-        function w3_close() {
-            sidebar.style.display = "none";
-            overlayBg.style.display = "none";
-        }
-
-        function leaving_alert() {
-            window.onbeforeunload = function () {
-                return 'Are you sure? All entered data will be lost';
+            // Close the sidebar with the close button
+            function w3_close() {
+                sidebar.style.display = "none"
+                overlayBg.style.display = "none"
             }
-        }
-    </script>
-</body>
+
+            function leaving_alert() {
+                window.onbeforeunload = function () {
+                    return "Are you sure? All entered data will be lost"
+                }
+            }
+        </script>
+    </body>
 </html>

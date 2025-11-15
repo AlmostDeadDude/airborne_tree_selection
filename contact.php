@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/d6065b6a9b.js" crossorigin="anonymous"></script>
     <title>Tree labeling</title>
     <link rel="icon" type="image/x-icon" href="./res/favicon.ico">
 </head>
@@ -47,6 +48,12 @@
             <div class="w3-container">
                 <a id="info"></a>
                 <h1 class="w3-text-teal">Contact</h1>
+                <div class="w3-panel w3-pale-yellow w3-leftbar w3-border-amber">
+                    <p>
+                        This read-only demo keeps the original interface but disables the backend. Messages typed below
+                        stay in your browser so you can explore the workflow without sharing any personal data.
+                    </p>
+                </div>
                 <p>
                     Please use the following form to contact us for any kind of feedback. Please make sure to enter a
                     valid e-mail address in case you want us to reply to your feedback.
@@ -93,7 +100,9 @@
                 </p>
             </div>
             <div class="w3-container w3-theme-l1">
-                <p>&copy <span id="year">2023</span></p>
+                <small>
+                    &copy <span id="year">2023</span> Ivan Shiller <a href="https://github.com/AlmostDeadDude/CountIt2-Interface" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                </small>
             </div>
         </footer>
         <!-- END MAIN -->
@@ -102,10 +111,6 @@
     <script>
         var sidebar = document.getElementById("sidebar");
         var overlayBg = document.getElementById("myOverlay");
-        var year = document.getElementById("year");
-
-        // Set the current year
-        year.innerHTML = new Date().getFullYear();
 
         // Toggle between showing and hiding the sidebar, and add overlay effect
         function w3_open() {
@@ -144,17 +149,7 @@
         }
 
         function send_data_contact(input) {
-            var request = new XMLHttpRequest();
-            var url = "store_contact_data.php";
-            var vars = "json=" + JSON.stringify(input);
-            request.open("POST", url, true);
-            request.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-            request.onreadystatechange = function() {
-                if (request.readyState == 4 && request.status == 200) {
-                    var return_data = request.responseText;
-                }
-            }
-            request.send(vars);
+            console.info('Demo mode: contact submission kept locally.', input);
             block_inputs();
         }
 

@@ -135,12 +135,32 @@ window.addEventListener('resize', adjust_wrappers_height);
 const sw1 = document.getElementById('sw1');
 const sw1_x = sw1.querySelector('.x');
 const sw1_x_i = sw1_x.querySelector('i');
+let prepWorkspaceLocked = false;
 
 const sw2 = document.getElementById('sw2');
 const sw2_x = sw2.querySelector('.x');
 const sw2_x_i = sw2_x.querySelector('i');
 
+function closePrepWorkspace() {
+    sw1.classList.remove('active');
+    document.body.classList.remove('noscroll');
+    setTimeout(function () {
+        document.getElementById('control-row').scrollIntoView({
+            behavior: 'smooth',
+        });
+    }, 300);
+}
+
+function lockPrepWorkspace() {
+    prepWorkspaceLocked = true;
+    sw1.classList.add('locked');
+}
+
 sw1.addEventListener('click', function (e) {
+    if (prepWorkspaceLocked) {
+        e.preventDefault();
+        return;
+    }
     if (e.target !== sw1_x && e.target !== sw1_x_i && !sw1.classList.contains('active')) {
         e.preventDefault();
         sw1.classList.add('active');
@@ -150,14 +170,7 @@ sw1.addEventListener('click', function (e) {
 });
 
 sw1_x.addEventListener('click', function () {
-    sw1.classList.remove('active');
-    document.body.classList.remove('noscroll');
-    //also scroll submit btn into view
-    setTimeout(function () {
-        document.getElementById('control-row').scrollIntoView({
-            behavior: 'smooth',
-        });
-    }, 300);
+    closePrepWorkspace();
 });
 
 sw2.addEventListener('click', function (e) {

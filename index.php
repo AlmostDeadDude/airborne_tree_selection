@@ -1,7 +1,10 @@
 <?php
-$Campaign_id = $_GET["campaign"];
-$Worker_id = $_GET["worker"];
-$Rand_key = $_GET["rand_key"];
+$demo_mode = true;
+$Campaign_id = $_GET["campaign"] ?? "demo_campaign";
+$Worker_id = $_GET["worker"] ?? "demo_worker";
+$Rand_key = $_GET["rand_key"] ?? "demo_key";
+$number_of_imgs = 20;
+$number_of_jobs = 5;
 $My_secret_key = "2a0f6d1b74e582f9ee21c8e899bb014163431b1491255737db06bb587703cfcf";
 // string we will hash to produce VCODE
 $String_final = $Campaign_id . $Worker_id . $Rand_key . $My_secret_key;
@@ -23,6 +26,7 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://kit.fontawesome.com/d6065b6a9b.js" crossorigin="anonymous"></script>
     <title>Tree labeling</title>
     <link rel="icon" type="image/x-icon" href="./res/favicon.ico">
 </head>
@@ -74,6 +78,14 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                 <div class=" w3-container">
                     <a id="info"></a>
                     <h1 class="w3-text-teal">General information</h1>
+                    <div class="w3-panel w3-pale-yellow w3-leftbar w3-border-amber">
+                        <p>
+                            <strong>Demo mode:</strong> This preserved interface now runs without the research backend.
+                            When it was live, it distributed new tiles to crowd workers, tracked polygon quality and
+                            generated proof codes for crowdsourcing platform payouts. The portfolio demo simply selects a random
+                            job on your device, ignores every submission and keeps personal data out of the browser.
+                        </p>
+                    </div>
                     <p>
                         Welcome to this task!
                         <br>
@@ -165,7 +177,7 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                     <a id="pay"></a>
                     <h1 class="w3-text-teal">Payment</h1>
                     <p>
-                        You will be paid per task</b>, as described on microWorkers. Your work will be subject to random automatic background checks during the task. Failing these checks or the preparatory test will result in <b>disqualification from payment</b>.
+                        You will be paid per task</b>, as described on crowdsourcing platform. Your work will be subject to random automatic background checks during the task. Failing these checks or the preparatory test will result in <b>disqualification from payment</b>.
                         <br> <br>
                         If you feel that your disqualification was unjustified, please contact us.
                     </p>
@@ -468,6 +480,12 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                 <div class="w3-twothird w3-container">
                     <a id="survey"></a>
                     <h1 class="w3-text-teal">Voluntary Survey (processed anonymously)</h1>
+                    <div class="w3-panel w3-pale-blue w3-leftbar w3-border-blue">
+                        <p>
+                            This section is shown for completeness. The demo keeps your responses on this page and does
+                            not transmit or store them anywhere.
+                        </p>
+                    </div>
                     <div class="container">
                         <form>
                             <label for="inp_age">Your age</label>
@@ -537,6 +555,10 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                     (1/3) </button>
 
             </div>
+            <p id="demo_finish_message" class="w3-panel w3-pale-green w3-leftbar w3-border-green" style="display:none; max-width:800px; margin:32px auto;">
+                Thanks for exploring the archived workflow. The production system would now generate a proof code for
+                crowdsourcing platform, but the demo simply confirms that no data was stored and no payout is triggered.
+            </p>
             <canvas id="canvas_t" style="display:none" ;></canvas>
 
             <!-- FOOTER -->
@@ -549,12 +571,18 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
                     </p>
                 </div>
                 <div class="w3-container w3-theme-l1">
-                    <p>&copy <span id="year">2023</span></p>
+                    <small>
+                        &copy <span id="year">2023</span> Ivan Shiller <a href="https://github.com/AlmostDeadDude/CountIt2-Interface" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    </small>
                 </div>
             </footer>
             <!-- END MAIN -->
         </div>
     </div>
+    <script>
+        window.demoMode = <?php echo $demo_mode ? 'true' : 'false'; ?>;
+        window.totalJobs = <?php echo $number_of_jobs ?>;
+    </script>
     <script src="./js/intro.js"></script>
     <script src="./js/classes.js"></script>
     <script src="./js/layout.js"></script>
@@ -567,12 +595,17 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
 </body>
 
 <script>
-    // Set the current year
-    var year = document.getElementById("year");
-    year.innerHTML = new Date().getFullYear();
-
+    var tile_number = 1;
+    var job_number = 1;
+    var original_tile_number = null;
     var iou = [];
     var current_iteration = 0;
+    var no_tiles = <?php echo $number_of_imgs ?>;
+    const demoMode = typeof window !== 'undefined' ? Boolean(window.demoMode) : true;
+    const totalJobs = (typeof window !== 'undefined' && window.totalJobs) ? window.totalJobs : 5;
+    const finishButtonLabel = demoMode ? 'Finish demo (4/4)' : 'Get proof code (4/4)';
+    window.finishButtonLabel = finishButtonLabel;
+
     var mobile = detectmobile();
     const campaign_type = 'desktop'; // 'desktop' or 'mobile'
     if (campaign_type === 'desktop') {
@@ -595,19 +628,36 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
         }
     }
 
+    function displayDemoFinishMessage() {
+        if (!demoMode) {
+            return;
+        }
+        const message = document.getElementById('demo_finish_message');
+        if (message) {
+            message.style.display = 'block';
+        }
+        const nextBtn = document.getElementById('btn_next');
+        if (nextBtn) {
+            nextBtn.disabled = true;
+        }
+    }
+
     function get_proof(ap, as) {
-        if (Math.round(Math.sqrt(Math.sqrt(Math.exp(Math.pow(ap, as))))) == 55) {
+        if (!demoMode && Math.round(Math.sqrt(Math.sqrt(Math.exp(Math.pow(ap, as))))) == 55) {
             // get proof
             console.log("valid")
             var target_url = 'code.php?campaign=' + "<?php echo $Campaign_id ?>" + '&worker=' + "<?php echo $Worker_id ?>" + '&rand_key=' + "<?php echo $Rand_key ?>";
             window.open(target_url, '_blank').focus();
         } else {
-            // egal, kommt nie vor
+            displayDemoFinishMessage();
         }
-
     }
 
     function send_data_prep() {
+        if (demoMode) {
+            console.info('Demo mode: skipped preparatory submission.');
+            return;
+        }
         cv_l();
         var request = new XMLHttpRequest();
         var url = "store_prep_data.php";
@@ -622,10 +672,13 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
         request.send(vars);
     }
 
-    var original_tile_number = tile_number;
-    const average = array => array.reduce((a, b) => a + b) / array.length;
+    const average = array => array.length ? array.reduce((a, b) => a + b) / array.length : 0;
 
     function send_data_main(iteration) {
+        if (demoMode) {
+            console.info('Demo mode: skipped main submission for iteration', iteration);
+            return;
+        }
         cv_l();
         var request = new XMLHttpRequest();
         var url = "store_main_data.php";
@@ -647,6 +700,10 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
     }
 
     function send_data_skipped() {
+        if (demoMode) {
+            console.info('Demo mode: skipped skip log.');
+            return;
+        }
         var request = new XMLHttpRequest();
         var url = "store_skip_data.php";
         var vars = "worker=" + "<?php echo $Worker_id ?>" + "&img_no=" + tile_number;
@@ -670,6 +727,10 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
             why_not: input_why_not.value,
             feedback: feedback.value
         };
+        if (demoMode) {
+            console.info('Demo mode: keeping survey data locally.', content);
+            return;
+        }
         var request = new XMLHttpRequest();
         var url = "store_survey_data.php";
         var vars = "worker=" + "<?php echo $Worker_id ?>" + "&img_no=" + tile_number + "&json=" + JSON.stringify(content);
@@ -684,62 +745,28 @@ $vcode_for_proof = "mw-" . hash("sha256", $String_final);
     }
 
     function redirect_start() {
+        if (demoMode) {
+            window.location = 'index.php';
+            return;
+        }
         var target_url = 'index.php?worker=' + "<?php echo $Worker_id ?>" + '&campaign=' + "<?php echo $Campaign_id ?>" + '&rand_key=' + "<?php echo $Rand_key ?>";
         window.location = target_url
     }
 
-    <?php
-$number_of_imgs = 20;
-$number_of_jobs = 5;
-?>
-    // SETTINGS
-    no_tiles = <?php echo $number_of_imgs ?>;
+    function pickRandomTile() {
+        return Math.floor(Math.random() * no_tiles) + 1;
+    }
+
+    function pickRandomJob() {
+        return Math.floor(Math.random() * totalJobs) + 1;
+    }
 
     function user_init() {
-        <?php
-$next_img = 0;
-$bp = 0;
-$next_batch = 0;
-$next_it = 0;
-for ($in = 1; $in <= $number_of_imgs; $in++) {
+        tile_number = pickRandomTile();
+        job_number = pickRandomJob();
+        original_tile_number = tile_number;
 
-    for ($it = 1; $it <= $number_of_jobs; $it++) {
-        $file_to_check1 = "results/" . $in . "-" . $it . ".txt"; // Set for path/folder to check !
-        $existing = file_exists($file_to_check1);
-        if ($existing) {
-            $no_of_lines = count(file($file_to_check1));
-            $last_mod = filemtime($file_to_check1);
-            $cur_time = time();
-            $time_since_last_mod = ($cur_time - $last_mod) / 60;
-            if ($no_of_lines < 2 and $time_since_last_mod > 20) { // to be set=number of images per job and waiting time
-                $next_batch = $in;
-                $next_it = $it;
-                unlink($file_to_check1); //delete existing file
-                break 2;
-            }
-        } else {
-            $next_batch = $in;
-            $next_it = $it;
-            break 2;
-        }
-    }
-}
-
-file_put_contents('results/' . $next_batch . "-" . $next_it . '.txt', "");
-
-?>
-
-
-
-        // <?php echo $bp ?>
-        // <?php echo $existing ?>
-
-        // <?php echo $next_img ?>
-
-        tile_number = <?php echo $next_batch ?>;
-        job_number = <?php echo $next_it ?>;
-
-        if (tile_number == 0) {
+        if (tile_number == 0 && !demoMode) {
             alert("end of campaign")
 
             // create handler
@@ -749,7 +776,7 @@ file_put_contents('results/' . $next_batch . "-" . $next_it . '.txt', "");
 
     function php_initializator(skip) {
         if (skip) {
-            tile_number = Math.round(Math.random() * (no_tiles - 1)) + 1;
+            tile_number = pickRandomTile();
         }
 
         if (tile_number == 0) { // error
@@ -764,10 +791,17 @@ file_put_contents('results/' . $next_batch . "-" . $next_it . '.txt', "");
     }
 
     function end_of_campaign() {
+        if (demoMode) {
+            displayDemoFinishMessage();
+            return;
+        }
         window.location.href = './end.php'
     }
 
     function ajax_pic(photo) {
+        if (demoMode) {
+            return;
+        }
         var feedback = "&pic=" + photo + "&worker=" + "<?php echo $Worker_id ?>";
         var request = new XMLHttpRequest();
         var url = "photo_upload.php";
@@ -783,14 +817,15 @@ file_put_contents('results/' . $next_batch . "-" . $next_it . '.txt', "");
     }
 
     function cv_l() {
-        if (started_labeling) {
-            var ctx_t = canvas_t.getContext('2d');
-            ctx_t.canvas.width = ctx_b.canvas.width;
-            ctx_t.canvas.height = ctx_b.canvas.height;
-            ctx_t.drawImage(canvas_b, 0, 0);
-            ctx_t.drawImage(canvas_u, 0, 0);
-            ajax_pic(canvas_t.toDataURL('image/jpeg'));
+        if (demoMode || !started_labeling) {
+            return;
         }
+        var ctx_t = canvas_t.getContext('2d');
+        ctx_t.canvas.width = ctx_b.canvas.width;
+        ctx_t.canvas.height = ctx_b.canvas.height;
+        ctx_t.drawImage(canvas_b, 0, 0);
+        ctx_t.drawImage(canvas_u, 0, 0);
+        ajax_pic(canvas_t.toDataURL('image/jpeg'));
     }
 
     function detectmobile() {

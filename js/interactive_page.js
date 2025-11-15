@@ -3,6 +3,10 @@ var page = 1;
 var flag_next_allowed = true;
 let crosshairAllowed = false;
 
+function getFinishButtonLabelText() {
+    return (typeof window !== 'undefined' && window.finishButtonLabel) ? window.finishButtonLabel : "Get proof code (4/4)";
+}
+
 function toggle_next(current_page, max_step_number) {
     if (!flag_next_allowed) {
         return;
@@ -105,12 +109,12 @@ function toggle_next(current_page, max_step_number) {
         }
 
         if (page == 2) {
-            document.getElementById('btn_next').innerHTML = "Get proof code (4/4)"
+            document.getElementById('btn_next').innerHTML = getFinishButtonLabelText();
         }
     }
 
     if ((page == 2) && (step == 4)) {
-        document.getElementById("btn_next").innerHTML = "Get proof code (4/4)"
+        document.getElementById("btn_next").innerHTML = getFinishButtonLabelText();
         document.getElementById("btn_next").onclick = function () {
             get_proof(page, step);
         }
